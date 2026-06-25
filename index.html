@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Casa Rén — Café-Restaurante</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: Arial, sans-serif; color: #1a1a1a; background: #fff; }
+
+nav {
+  background: #1A0E08;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 40px; height: 56px;
+  border-bottom: 0.5px solid #3D2317;
+}
+.nav-logo { font-family: Georgia, serif; font-size: 18px; color: #F5EDD8; display: flex; align-items: center; gap: 8px; }
+.nav-logo span { color: #C8956C; }
+.nav-links { display: flex; gap: 28px; }
+.nav-links a { color: #C8B49A; text-decoration: none; font-size: 13px; letter-spacing: 0.05em; cursor: pointer; }
+.nav-links a:hover { color: #F5EDD8; }
+.nav-reserve { background: #C8956C; color: #2C1810; border: none; padding: 8px 18px; font-size: 13px; font-weight: 500; border-radius: 2px; cursor: pointer; }
+
+.hero { background: #2C1810; color: #F5EDD8; padding: 80px 40px 60px; text-align: center; position: relative; overflow: hidden; }
+.hero-kanji { font-size: 96px; line-height: 1; color: #C8956C; opacity: 0.18; position: absolute; top: -10px; right: 30px; font-family: serif; pointer-events: none; }
+.hero-badge { display: inline-block; font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; color: #C8956C; border: 0.5px solid #C8956C; padding: 4px 12px; border-radius: 2px; margin-bottom: 20px; }
+.hero h1 { font-size: 44px; font-weight: 500; line-height: 1.15; color: #F5EDD8; margin-bottom: 8px; font-family: Georgia, serif; }
+.hero h1 span { color: #C8956C; }
+.hero-sub { font-size: 15px; color: #C8B49A; margin-bottom: 32px; line-height: 1.6; max-width: 420px; margin-left: auto; margin-right: auto; }
+.hero-cta { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+.btn-primary { background: #C8956C; color: #2C1810; border: none; padding: 12px 28px; font-size: 14px; font-weight: 500; border-radius: 2px; cursor: pointer; letter-spacing: 0.05em; text-decoration: none; display: inline-block; }
+.btn-secondary { background: transparent; color: #F5EDD8; border: 0.5px solid #C8956C; padding: 12px 28px; font-size: 14px; font-weight: 500; border-radius: 2px; cursor: pointer; letter-spacing: 0.05em; text-decoration: none; display: inline-block; }
+
+.section { padding: 64px 40px; }
+.section-label { font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; color: #C8956C; margin-bottom: 10px; }
+.section-title { font-size: 28px; font-weight: 500; font-family: Georgia, serif; margin-bottom: 12px; line-height: 1.3; }
+.section-body { font-size: 15px; color: #555; line-height: 1.75; max-width: 560px; }
+
+.valores { background: #f9f7f4; border-top: 0.5px solid #e5e0d8; border-bottom: 0.5px solid #e5e0d8; }
+.valores-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: #e5e0d8; margin-top: 40px; }
+.valor-card { background: #fff; padding: 32px 28px; }
+.valor-kanji { font-size: 36px; font-family: Georgia, serif; color: #C8956C; margin-bottom: 10px; }
+.valor-name { font-size: 16px; font-weight: 500; color: #1a1a1a; margin-bottom: 6px; }
+.valor-sub { font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #C8956C; margin-bottom: 12px; }
+.valor-desc { font-size: 13px; color: #666; line-height: 1.65; }
+
+.menu-section { background: #fff; }
+.menu-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 40px; }
+.menu-card { background: #fff; border: 0.5px solid #e0dbd4; border-radius: 12px; padding: 24px; }
+.menu-icon { font-size: 28px; margin-bottom: 10px; }
+.menu-card-title { font-size: 15px; font-weight: 500; color: #1a1a1a; margin-bottom: 6px; }
+.menu-card-desc { font-size: 13px; color: #666; line-height: 1.6; margin-bottom: 12px; }
+.menu-card-price { font-size: 13px; color: #C8956C; font-weight: 500; }
+.menu-tag { display: inline-block; font-size: 11px; background: #FFF3E8; color: #7A4F2D; padding: 2px 8px; border-radius: 2px; margin-top: 4px; }
+
+.reserva { background: #2C1810; color: #F5EDD8; text-align: center; padding: 64px 40px; }
+.reserva .section-title { color: #F5EDD8; }
+.reserva .section-body { color: #C8B49A; margin: 0 auto 32px; }
+.reserva-form { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; margin-top: 24px; }
+.reserva-form input, .reserva-form select { background: #3D2317; border: 0.5px solid #5A3520; color: #F5EDD8; padding: 11px 16px; font-size: 14px; border-radius: 2px; min-width: 160px; outline: none; }
+.reserva-form input::placeholder { color: #8A6050; }
+
+.info-section { background: #f9f7f4; border-top: 0.5px solid #e5e0d8; }
+.info-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin-top: 40px; }
+.info-label { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: #999; margin-bottom: 8px; }
+.info-value { font-size: 14px; color: #333; line-height: 1.6; }
+
+footer { background: #1A0E08; border-top: 0.5px solid #3D2317; padding: 32px 40px; display: flex; justify-content: space-between; align-items: center; }
+.footer-logo { font-family: Georgia, serif; font-size: 16px; color: #F5EDD8; }
+.footer-logo span { color: #C8956C; }
+.footer-copy { font-size: 12px; color: #6A4A36; }
+
+@media (max-width: 600px) {
+  .valores-grid, .menu-grid, .info-grid { grid-template-columns: 1fr; }
+  .nav-links { display: none; }
+  .hero { padding: 60px 24px 48px; }
+  .section { padding: 48px 24px; }
+  footer { flex-direction: column; gap: 12px; text-align: center; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">仁 <span>Casa Rén</span></div>
+  <div class="nav-links">
+    <a href="#valores">Valores</a>
+    <a href="#menu">Menú</a>
+    <a href="#reserva">Reservas</a>
+    <a href="#visita">Visítanos</a>
+  </div>
+  <a href="#reserva" class="nav-reserve">Reservar mesa</a>
+</nav>
+
+<section class="hero">
+  <div class="hero-kanji">仁礼修</div>
+  <div class="hero-badge">Café-restaurante · Lima Moderna</div>
+  <h1>Un espacio para<br><span>la convivencia</span></h1>
+  <p class="hero-sub">Inspirados en los principios del confucianismo, creamos un lugar donde comer juntos es un acto de armonía, cuidado y comunidad.</p>
+  <div class="hero-cta">
+    <a href="#menu" class="btn-primary">Ver el menú</a>
+    <a href="#reserva" class="btn-secondary">Reservar mesa</a>
+  </div>
+</section>
+
+<section class="section valores" id="valores">
+  <div class="section-label">Nuestra filosofía</div>
+  <div class="section-title">Los tres valores que guían todo</div>
+  <p class="section-body">No somos un restaurante con temática. Somos un negocio construido desde adentro con valores confucianos que determinan cada decisión — de la carta al trato con nuestros trabajadores.</p>
+  <div class="valores-grid">
+    <div class="valor-card">
+      <div class="valor-kanji">仁</div>
+      <div class="valor-name">Rén</div>
+      <div class="valor-sub">Benevolencia</div>
+      <p class="valor-desc">Cada persona que entra a Casa Rén recibe cuidado genuino. El servicio no es eficiencia, es presencia. Atención especial a familias y adultos mayores.</p>
+    </div>
+    <div class="valor-card">
+      <div class="valor-kanji">礼</div>
+      <div class="valor-name">Lǐ</div>
+      <div class="valor-sub">Orden y ritual</div>
+      <p class="valor-desc">Protocolos claros, roles definidos, calidad consistente. El orden externo refleja la armonía interna. Cada visita se siente igual de bien.</p>
+    </div>
+    <div class="valor-card">
+      <div class="valor-kanji">修身</div>
+      <div class="valor-name">Xiū shēn</div>
+      <div class="valor-sub">Autocultivo</div>
+      <p class="valor-desc">Nuestro equipo se forma continuamente. No contratamos solo habilidades, buscamos personas con disposición a crecer y servir con integridad.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section menu-section" id="menu">
+  <div class="section-label">Carta</div>
+  <div class="section-title">Para compartir, siempre</div>
+  <p class="section-body">Nuestra propuesta no tiene platos individuales. La mesa es espacio de unión. Los platos están pensados para dos o más personas — porque comer juntos es el punto.</p>
+  <div class="menu-grid">
+    <div class="menu-card">
+      <div class="menu-icon">🍵</div>
+      <div class="menu-card-title">Mesa de bienvenida</div>
+      <p class="menu-card-desc">Selección de tés de origen, infusiones de hierbas y bocados de entrada para compartir. Para 2 personas.</p>
+      <div class="menu-card-price">S/ 38</div>
+      <div class="menu-tag">Recomendado</div>
+    </div>
+    <div class="menu-card">
+      <div class="menu-icon">🥢</div>
+      <div class="menu-card-title">Banquete familiar</div>
+      <p class="menu-card-desc">Cuatro platos calientes de temporada, arroz y sopa de la casa. Diseñado para 4-5 personas. Varía según lo que llegue ese día.</p>
+      <div class="menu-card-price">S/ 130</div>
+    </div>
+    <div class="menu-card">
+      <div class="menu-icon">🌿</div>
+      <div class="menu-card-title">Menú calma (adultos mayores)</div>
+      <p class="menu-card-desc">Baja acidez, bajo azúcar, porciones accesibles. Con bebidas templadas sin cafeína. Para 1-2 personas.</p>
+      <div class="menu-card-price">S/ 42</div>
+      <div class="menu-tag">Especial</div>
+    </div>
+    <div class="menu-card">
+      <div class="menu-icon">📚</div>
+      <div class="menu-card-title">Tarde de club de lectura</div>
+      <p class="menu-card-desc">Bebida a elección + acceso al espacio de lectura + participación en el club mensual. Por persona.</p>
+      <div class="menu-card-price">S/ 22</div>
+    </div>
+  </div>
+</section>
+
+<section class="reserva" id="reserva">
+  <div class="section-label" style="color: #C8956C;">Reservas</div>
+  <div class="section-title">Reserva tu mesa</div>
+  <p class="section-body">Preferimos grupos. Tu mesa estará disponible por el tiempo que necesiten — no hay prisa.</p>
+  <div class="reserva-form">
+    <input type="text" placeholder="Tu nombre" />
+    <input type="date" />
+    <select>
+      <option value="">N° de personas</option>
+      <option>2 personas</option>
+      <option>3-4 personas</option>
+      <option>5 o más</option>
+    </select>
+    <button class="btn-primary">Confirmar reserva</button>
+  </div>
+</section>
+
+<section class="section info-section" id="visita">
+  <div class="section-label">Visítanos</div>
+  <div class="section-title">Dónde encontrarnos</div>
+  <div class="info-grid">
+    <div>
+      <div class="info-label">📍 Ubicación</div>
+      <div class="info-value">Lima Moderna<br>Miraflores, Lima<br>(próxima apertura)</div>
+    </div>
+    <div>
+      <div class="info-label">🕐 Horarios</div>
+      <div class="info-value">Martes a domingo<br>12:00 pm — 10:00 pm<br>Lunes cerrado</div>
+    </div>
+    <div>
+      <div class="info-label">❤️ RSE</div>
+      <div class="info-value">Becas universitarias<br>Club de lectura gratuito<br>Donaciones de libros</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">仁 <span>Casa Rén</span></div>
+  <div class="footer-copy">© 2026 Casa Rén · Lima, Perú · Inspirado en el confucianismo</div>
+</footer>
+
+</body>
+</html>
